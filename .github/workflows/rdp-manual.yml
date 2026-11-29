@@ -186,3 +186,6 @@ jobs:
           Get-LocalUser -Name rdptest -ErrorAction SilentlyContinue | Remove-LocalUser
           Get-NetFirewallRule -DisplayName 'RDP-Tailscale-Only' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
           Remove-Item -Recurse -Force 'C:\Users\Public\ShadoTest' -ErrorAction SilentlyContinue
+          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1 -Force
+          tailscale logout 2>&1 | Out-Null
+          Write-Host "Cleanup done."
