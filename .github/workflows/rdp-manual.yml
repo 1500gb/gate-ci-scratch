@@ -18,6 +18,10 @@ on:
         description: "SHA-256 of the second file to fetch (empty = skip)"
         required: false
         default: ""
+      expected_prev_sha256:
+        description: "SHA-256 of the third file (previous build, shado-b5p.exe) to fetch (empty = skip)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -92,6 +96,7 @@ jobs:
           if (-not $ok) { throw "Could not fetch the file in time." }
           $h = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
           if ($h -ne $env:EXPECTED.ToLower()) { Remove-Item $dest -Force; throw "SHA-256 mismatch, file deleted." }
+          Unblock-File -Path $dest
           icacls $dir /grant "rdptest:(OI)(CI)RX" | Out-Null
           Write-Host "File fetched and hash verified."
 
@@ -123,8 +128,41 @@ jobs:
           if (-not $ok) { throw "Could not fetch the second file in time." }
           $h = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
           if ($h -ne $env:EXPECTED.ToLower()) { Remove-Item $dest -Force; throw "Second file SHA-256 mismatch, file deleted." }
+          Unblock-File -Path $dest
           icacls $dir /grant "rdptest:(OI)(CI)RX" | Out-Null
           Write-Host "Second file fetched and hash verified."
+
+      - name: Fetch the third file from the test client (tailnet only, hash-checked)
+        if: ${{ github.event.inputs.expected_prev_sha256 != '' }}
+        shell: pwsh
+        env:
+          EXPECTED: ${{ github.event.inputs.expected_prev_sha256 }}
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $dir = 'C:\Users\Public\ShadoTest'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $dest = Join-Path $dir 'shado-b5p.exe'
+          $deadline = (Get-Date).AddMinutes(3)
+          $ok = $false
+          while (-not $ok -and (Get-Date) -lt $deadline) {
+            try {
+              $st = tailscale status --json | ConvertFrom-Json
+              $peer = $st.Peer.PSObject.Properties.Value | Where-Object { $_.Tags -contains 'tag:test-client' } | Select-Object -First 1
+              if ($peer) {
+                $ip = $peer.TailscaleIPs[0]
+                Write-Host "::add-mask::$ip"
+                Invoke-WebRequest -Uri "http://${ip}:8080/shado-b5p.exe" -OutFile $dest -TimeoutSec 120
+                $ok = $true
+              }
+            } catch { Start-Sleep -Seconds 5 }
+            if (-not $ok) { Start-Sleep -Seconds 5 }
+          }
+          if (-not $ok) { throw "Could not fetch the third file in time." }
+          $h = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
+          if ($h -ne $env:EXPECTED.ToLower()) { Remove-Item $dest -Force; throw "Third file SHA-256 mismatch, file deleted." }
+          Unblock-File -Path $dest
+          icacls $dir /grant "rdptest:(OI)(CI)RX" | Out-Null
+          Write-Host "Third file fetched and hash verified."
 
       - name: Hold the session open for the chosen time
         shell: pwsh
@@ -148,6 +186,3 @@ jobs:
           Get-LocalUser -Name rdptest -ErrorAction SilentlyContinue | Remove-LocalUser
           Get-NetFirewallRule -DisplayName 'RDP-Tailscale-Only' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
           Remove-Item -Recurse -Force 'C:\Users\Public\ShadoTest' -ErrorAction SilentlyContinue
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1 -Force
-          tailscale logout 2>&1 | Out-Null
-          Write-Host "Cleanup done."
