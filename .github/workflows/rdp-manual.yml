@@ -52,6 +52,26 @@ jobs:
           tags: tag:ci
           hostname: gh-rdp-test
 
+      - name: Keep the interactive session alive (no lock, idle, screensaver or session timeouts)
+        shell: pwsh
+        run: |
+          $ts = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'
+          New-Item -Path $ts -Force | Out-Null
+          foreach ($n in 'MaxIdleTime','MaxDisconnectionTime','MaxConnectionTime') { Set-ItemProperty -Path $ts -Name $n -Value 0 -Type DWord -Force }
+          Set-ItemProperty -Path $ts -Name KeepAliveEnable -Value 1 -Type DWord -Force
+          $pers = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization'
+          New-Item -Path $pers -Force | Out-Null
+          Set-ItemProperty -Path $pers -Name NoLockScreen -Value 1 -Type DWord -Force
+          Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name InactivityTimeoutSecs -Value 0 -Type DWord -Force
+          $cp = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Control Panel\Desktop'
+          New-Item -Path $cp -Force | Out-Null
+          Set-ItemProperty -Path $cp -Name ScreenSaveActive -Value '0' -Type String -Force
+          Set-ItemProperty -Path $cp -Name ScreenSaverIsSecure -Value '0' -Type String -Force
+          powercfg /change monitor-timeout-ac 0
+          powercfg /change standby-timeout-ac 0
+          powercfg /change disk-timeout-ac 0
+          Write-Host "Session keep-alive settings applied."
+
       - name: Enable RDP (NLA stays ON, reachable only from Tailscale addresses)
         shell: pwsh
         env:
