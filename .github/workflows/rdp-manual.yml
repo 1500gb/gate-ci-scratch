@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: "Session hold length in minutes (5 to 35)"
+        description: "Session hold length in minutes (5 to 70)"
         required: true
         default: "8"
       expected_sha256:
@@ -30,7 +30,7 @@ jobs:
   rdp:
     if: ${{ github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner }}
     runs-on: windows-2022
-    timeout-minutes: 45
+    timeout-minutes: 85
     steps:
       - name: Check inputs and secrets (values are never printed)
         shell: pwsh
@@ -43,7 +43,7 @@ jobs:
           if (-not $env:RDP_PASSWORD) { throw "Secret RDP_PASSWORD is not set." }
           if ($env:RDP_PASSWORD.Length -lt 14) { throw "RDP_PASSWORD must be at least 14 characters." }
           $m = 0
-          if (-not [int]::TryParse($env:MINUTES, [ref]$m) -or $m -lt 5 -or $m -gt 35) { throw "minutes must be a number from 5 to 35." }
+          if (-not [int]::TryParse($env:MINUTES, [ref]$m) -or $m -lt 5 -or $m -gt 70) { throw "minutes must be a number from 5 to 70." }
 
       - name: Connect to Tailscale
         uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade
