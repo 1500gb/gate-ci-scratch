@@ -35,7 +35,7 @@ jobs:
       - name: Check inputs and secrets (values are never printed)
         shell: pwsh
         env:
-          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY_R103 }}
+          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY_R104 }}
           RDP_PASSWORD: ${{ secrets.RDP_PASSWORD }}
           MINUTES: ${{ github.event.inputs.minutes }}
         run: |
@@ -48,7 +48,7 @@ jobs:
       - name: Connect to Tailscale
         uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade
         with:
-          authkey: ${{ secrets.TS_AUTHKEY_R103 }}
+          authkey: ${{ secrets.TS_AUTHKEY_R104 }}
           tags: tag:ci
           hostname: gh-rdp-test
 
@@ -94,6 +94,7 @@ jobs:
         shell: pwsh
         env:
           EXPECTED: ${{ github.event.inputs.expected_sha256 }}
+          RDP_PASSWORD: ${{ secrets.RDP_PASSWORD }}
         run: |
           $ProgressPreference = 'SilentlyContinue'
           $dir = 'C:\Users\Public\ShadoTest'
@@ -119,6 +120,18 @@ jobs:
           if ($h -ne $env:EXPECTED.ToLower()) { Remove-Item $dest -Force; throw "SHA-256 mismatch, file deleted." }
           Unblock-File -Path $dest
           icacls $dir /grant "rdptest:(OI)(CI)RX" | Out-Null
+          $pub = 'C:\Users\Public\Desktop'
+          New-Item -ItemType Directory -Force -Path $pub | Out-Null
+          Copy-Item -Path $dest -Destination (Join-Path $pub 'shado-test.exe') -Force
+          icacls (Join-Path $pub 'shado-test.exe') /grant "rdptest:RX" | Out-Null
+          try {
+            $sec = ConvertTo-SecureString $env:RDP_PASSWORD -AsPlainText -Force
+            $cred = New-Object System.Management.Automation.PSCredential('.\rdptest', $sec)
+            Start-Process -FilePath cmd.exe -ArgumentList '/c copy /y "C:\Users\Public\ShadoTest\shado-test.exe" "%USERPROFILE%\shado-test.exe"' -Credential $cred -LoadUserProfile -WorkingDirectory 'C:\Users\Public\ShadoTest' -Wait -WindowStyle Hidden
+          } catch { Write-Host "Profile copy step skipped." }
+          if (-not (Test-Path (Join-Path $pub 'shado-test.exe'))) { throw "Desktop copy missing." }
+          $prof = 'C:\Users\rdptest\shado-test.exe'
+          if ((Test-Path $prof) -and ((Get-FileHash -Algorithm SHA256 -Path $prof).Hash.ToLower() -eq $env:EXPECTED.ToLower())) { Write-Host "Verified copy in the rdptest profile." } else { Write-Host "Profile copy not verified; Public Desktop copy is in place." }
           Write-Host "File fetched and hash verified."
 
       - name: Fetch the second file from the test client (tailnet only, hash-checked)
