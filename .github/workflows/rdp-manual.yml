@@ -35,7 +35,7 @@ jobs:
       - name: Check inputs and secrets (values are never printed)
         shell: pwsh
         env:
-          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY_R139 }}
+          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY_R140 }}
           RDP_PASSWORD: ${{ secrets.RDP_PASSWORD }}
           MINUTES: ${{ github.event.inputs.minutes }}
         run: |
@@ -48,7 +48,7 @@ jobs:
       - name: Connect to Tailscale
         uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade
         with:
-          authkey: ${{ secrets.TS_AUTHKEY_R139 }}
+          authkey: ${{ secrets.TS_AUTHKEY_R140 }}
           tags: tag:ci
           hostname: gh-rdp-test
 
