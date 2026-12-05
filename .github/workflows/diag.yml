@@ -1,0 +1,85 @@
+name: Shado diag (no RDP)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch and verify the installer
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/1500gb/shado-tech/releases/download/1.9.55/ShadoTech-1.9.55.exe'
+          $want = '9117b22fed7532a7028f8982f370b46dda3f8b3ce6b379f9087db72000ee4885'
+          $dest = Join-Path $env:RUNNER_TEMP 'ShadoTech-1.9.55.exe'
+          Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $dest
+          $len = (Get-Item $dest).Length
+          $h = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
+          Write-Host ("size " + $len + " sha256 " + $h)
+          if ($h -ne $want -or $len -ne 21379584) { Remove-Item $dest -Force; throw "SHA-256 or size mismatch, file deleted." }
+          Write-Host "pin matched"
+      - name: Launch and inspect
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $exe = Join-Path $env:RUNNER_TEMP 'ShadoTech-1.9.55.exe'
+          $out = Join-Path $env:GITHUB_WORKSPACE 'diag-out'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $log = Join-Path $out 'diag.log'
+          function Say($m) { $m | Tee-Object -FilePath $log -Append }
+          function Shot($name) {
+            $s = [System.Windows.Forms.Screen]::PrimaryScreen
+            $bmp = New-Object System.Drawing.Bitmap($s.Bounds.Width, $s.Bounds.Height)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($s.Bounds.Location, [System.Drawing.Point]::Empty, $s.Bounds.Size)
+            $g.Dispose()
+            $bmp.Save((Join-Path $out $name), [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+          }
+          $before = @(Get-Process | ForEach-Object { $_.Id })
+          Say ("whoami: " + $env:USERNAME + "  TEMP: " + $env:TEMP + "  LOCALAPPDATA: " + $env:LOCALAPPDATA)
+          Say ("exe dir: " + (Split-Path $exe))
+          Shot 'desktop-before.png'
+          $app = $null
+          try { $app = Start-Process $exe -PassThru -ErrorAction Stop; Say ("launched pid " + $app.Id) } catch { Say ("LAUNCH ERROR: " + $_) }
+          Start-Sleep -Seconds 20
+          Shot 'desktop-20s.png'
+          Start-Sleep -Seconds 40
+          Shot 'desktop-60s.png'
+          if ($app) { Say ("launched process still running: " + (-not $app.HasExited)); if ($app.HasExited) { Say ("exit code: " + $app.ExitCode) } }
+          Say '==== new processes after 60s ===='
+          Get-CimInstance Win32_Process | Where-Object { $before -notcontains $_.ProcessId } | ForEach-Object {
+            $cl = if ($_.CommandLine) { $_.CommandLine } else { '' }
+            if ($cl.Length -gt 300) { $cl = $cl.Substring(0, 300) }
+            Say ("pid " + $_.ProcessId + " | " + $_.Name + " | " + $_.ExecutablePath + " | " + $cl)
+          }
+          Say '==== Shado processes ===='
+          Get-Process -Name '*shado*' -ErrorAction SilentlyContinue | ForEach-Object { Say ("pid " + $_.Id + " " + $_.Name + " " + $_.Path + " window=" + $_.MainWindowTitle) }
+          Say '==== python.exe search ===='
+          $roots = @($env:TEMP, $env:LOCALAPPDATA, $env:APPDATA, 'C:\ProgramData', $env:USERPROFILE, (Split-Path $exe), $env:RUNNER_TEMP, 'D:\a') | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique
+          foreach ($r in $roots) {
+            Say ("root: " + $r)
+            Get-ChildItem -Path $r -Recurse -Depth 8 -Force -Filter python.exe -ErrorAction SilentlyContinue | Select-Object -First 15 | ForEach-Object { Say ("  python.exe: " + $_.FullName) }
+            Get-ChildItem -Path $r -Recurse -Depth 8 -Force -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '_MEI*' -or $_.Name -eq 'payload' } | Select-Object -First 15 | ForEach-Object { Say ("  dir: " + $_.FullName) }
+          }
+          Say '==== recent files under LOCALAPPDATA, ProgramData, TEMP (last 5 minutes, top 40) ===='
+          $cut = (Get-Date).AddMinutes(-5)
+          foreach ($r in @($env:LOCALAPPDATA, 'C:\ProgramData', $env:TEMP)) {
+            Get-ChildItem -Path $r -Recurse -Depth 4 -Force -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $cut } | Select-Object -First 40 | ForEach-Object { Say ("  " + $_.FullName + " " + $_.Length) }
+          }
+          Say 'done'
+      - name: Publish diagnostics to a branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "gate-ci"
+          git config user.email "gate-ci@users.noreply.github.com"
+          git checkout -B diag-shots
+          mkdir -p diag
+          cp -f diag-out/* diag/ 2>/dev/null || true
+          git add diag
+          git commit -m "diag output run ${{ github.run_id }}" || exit 0
+          git push -f origin diag-shots
