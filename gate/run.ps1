@@ -39,7 +39,7 @@ if (-not $NoCapture) { $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-de
 $app = Start-Process $exe -PassThru
 Start-Sleep -Seconds 30
 $py = Get-ChildItem "$env:LOCALAPPDATA" -Recurse -Depth 6 -Filter python.exe -ErrorAction SilentlyContinue |
-      Where-Object { $_.FullName -like '*\payload\runtime\python.exe' } | Select-Object -First 1
+      Where-Object { $_.FullName -like '*\ShadoTechInterim*\runtime\python.exe' } | Select-Object -First 1
 if (-not $py) { Say "FAIL  payload\runtime\python.exe not found - the app did not unpack"; exit 2 }
 $root = Split-Path (Split-Path $py.FullName -Parent) -Parent
 Say ("payload : " + $root)
