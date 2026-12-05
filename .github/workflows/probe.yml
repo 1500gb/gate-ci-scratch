@@ -1,0 +1,68 @@
+name: Screen probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe desktop and WebView2
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $os = Get-CimInstance Win32_OperatingSystem
+          Write-Host ("OS: " + $os.Caption + " " + $os.Version)
+          Write-Host ("Session id: " + [System.Diagnostics.Process]::GetCurrentProcess().SessionId + " user: " + $env:USERNAME)
+          $keys = @('HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}','HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}')
+          $found = $false
+          foreach ($k in $keys) {
+            $p = Get-ItemProperty $k -ErrorAction SilentlyContinue
+            if ($p -and $p.pv) { Write-Host ("WebView2 runtime registry: " + $p.pv + " at " + $k); $found = $true }
+          }
+          if (-not $found) { Write-Host "WebView2 runtime registry: NOT FOUND" }
+          $wvDir = 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application'
+          if (Test-Path $wvDir) { Write-Host ("WebView2 dir: " + ((Get-ChildItem $wvDir | Select-Object -ExpandProperty Name) -join ', ')) } else { Write-Host "WebView2 dir: missing" }
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen
+          Write-Host ("Primary screen: " + $screen.Bounds.Width + "x" + $screen.Bounds.Height)
+          $form = New-Object System.Windows.Forms.Form
+          $form.Text = 'probe window'
+          $form.StartPosition = 'Manual'
+          $form.Location = New-Object System.Drawing.Point(100, 100)
+          $form.Size = New-Object System.Drawing.Size(600, 400)
+          $form.BackColor = [System.Drawing.Color]::FromArgb(255, 0, 200, 0)
+          $form.TopMost = $true
+          $form.Show()
+          for ($i = 0; $i -lt 20; $i++) { [System.Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 100 }
+          $w = $screen.Bounds.Width
+          $h = $screen.Bounds.Height
+          $bmp = New-Object System.Drawing.Bitmap($w, $h)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($screen.Bounds.Location, [System.Drawing.Point]::Empty, $screen.Bounds.Size)
+          $g.Dispose()
+          $bmp.Save('probe.png', [System.Drawing.Imaging.ImageFormat]::Png)
+          $nonblack = 0
+          $total = 0
+          $colors = @{}
+          for ($x = 0; $x -lt $w; $x += 16) {
+            for ($y = 0; $y -lt $h; $y += 16) {
+              $c = $bmp.GetPixel($x, $y)
+              $total++
+              if (($c.R + $c.G + $c.B) -gt 0) { $nonblack++ }
+              $colors[$c.ToArgb()] = 1
+            }
+          }
+          $center = $bmp.GetPixel(400, 300)
+          Write-Host ("Sampled pixels: " + $total + " nonblack: " + $nonblack + " distinct colors: " + $colors.Count)
+          Write-Host ("Pixel inside probe window (expect green 0,200,0): " + $center.R + "," + $center.G + "," + $center.B)
+          if ($center.G -gt 150 -and $center.R -lt 60) { Write-Host "RESULT: screen capture shows the launched window" } else { Write-Host "RESULT: screen capture did NOT show the launched window" }
+          $form.Close()
+      - name: Upload screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-png
+          path: probe.png
+          if-no-files-found: warn
+          retention-days: 3
