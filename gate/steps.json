@@ -1,0 +1,397 @@
+[
+ {
+  "kind": "wait",
+  "name": "app booted",
+  "until": "!!window.ShadoNativeStore",
+  "seconds": 60,
+  "critical": true
+ },
+ {
+  "kind": "js",
+  "name": "sign in or create the store",
+  "js": "(async function(){\n  if(window.__nativeIsUnlocked===true) return 'already unlocked';\n  var u=document.getElementById('saUser'),p=document.getElementById('saPw'),\n      c=document.getElementById('saConf'),a=document.getElementById('saAck'),g=document.getElementById('saGo');\n  if(u&&!u.value){u.value='demo';u.dispatchEvent(new Event('input',{bubbles:true}));}\n  if(p){p.value='DemoPass2026';p.dispatchEvent(new Event('input',{bubbles:true}));}\n  if(c){c.value='DemoPass2026';c.dispatchEvent(new Event('input',{bubbles:true}));}\n  if(a&&!a.checked){a.checked=true;a.dispatchEvent(new Event('change',{bubbles:true}));}\n  if(g){g.disabled=false;g.click();return 'submitted';}\n  return 'no login form';})()",
+  "critical": true,
+  "await": true
+ },
+ {
+  "kind": "wait",
+  "name": "store unlocked",
+  "until": "window.__nativeIsUnlocked===true",
+  "seconds": 120,
+  "critical": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "js",
+  "name": "open new-ticket dialog 1",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('تسجيل عملية صيانة جديدة')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "fill ticket 1",
+  "js": "(function(){var set=(function(id,v){var e=document.getElementById(id);if(!e)return 'missing:'+id;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'});set('xtTkName','أحمد سامي');set('xtTkPhone','01000000001');set('xtTkModel','Samsung A52');set('xtTkFault','شاشة مكسورة');set('xtTkCost','400');set('xtTkDeposit','100');set('xtTkExpected','2026-12-08');return 'filled'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "submit ticket 1",
+  "js": "(function(){var f=document.getElementById('xtTkForm');var b=f&&f.querySelector('button[type=submit]');if(!b)return 'no submit button';b.click();return 'submitted'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "js",
+  "name": "open new-ticket dialog 2",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('تسجيل عملية صيانة جديدة')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "fill ticket 2",
+  "js": "(function(){var set=(function(id,v){var e=document.getElementById(id);if(!e)return 'missing:'+id;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'});set('xtTkName','منى عبد الله');set('xtTkPhone','01000000002');set('xtTkModel','iPhone 12');set('xtTkFault','لا يشحن');set('xtTkCost','250');set('xtTkDeposit','0');set('xtTkExpected','2026-12-07');return 'filled'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "submit ticket 2",
+  "js": "(function(){var f=document.getElementById('xtTkForm');var b=f&&f.querySelector('button[type=submit]');if(!b)return 'no submit button';b.click();return 'submitted'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "js",
+  "name": "open new-ticket dialog 3",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('تسجيل عملية صيانة جديدة')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "fill ticket 3",
+  "js": "(function(){var set=(function(id,v){var e=document.getElementById(id);if(!e)return 'missing:'+id;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'});set('xtTkName','خالد فتحي');set('xtTkPhone','01000000003');set('xtTkModel','Redmi Note 10');set('xtTkFault','بطارية تنتفخ');set('xtTkCost','900');set('xtTkDeposit','200');set('xtTkExpected','2026-12-09');return 'filled'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "submit ticket 3",
+  "js": "(function(){var f=document.getElementById('xtTkForm');var b=f&&f.querySelector('button[type=submit]');if(!b)return 'no submit button';b.click();return 'submitted'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "js",
+  "name": "open new-ticket dialog 4",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('تسجيل عملية صيانة جديدة')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "fill ticket 4",
+  "js": "(function(){var set=(function(id,v){var e=document.getElementById(id);if(!e)return 'missing:'+id;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'});set('xtTkName','سارة إبراهيم');set('xtTkPhone','01000000004');set('xtTkModel','Samsung A52');set('xtTkFault','شاشة مكسورة');set('xtTkCost','400');set('xtTkDeposit','0');set('xtTkExpected','2026-12-10');return 'filled'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "submit ticket 4",
+  "js": "(function(){var f=document.getElementById('xtTkForm');var b=f&&f.querySelector('button[type=submit]');if(!b)return 'no submit button';b.click();return 'submitted'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "js",
+  "name": "open customers",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('العملاء')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "js",
+  "name": "open new-customer form 1",
+  "js": "(function(){var t=document.getElementById('xtCuNewToggle');if(!t)return 'no toggle';t.click();return 'opened'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "fill customer 1",
+  "js": "(function(){var set=(function(id,v){var e=document.getElementById(id);if(!e)return 'missing:'+id;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'});set('xtCuName','محمود رشاد');set('xtCuPhone','01000000005');return 'filled'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "submit customer 1",
+  "js": "(function(){var f=document.getElementById('xtCuForm');var b=f&&f.querySelector('button[type=submit]');if(!b)return 'no submit button';b.click();return 'submitted'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "js",
+  "name": "open new-customer form 2",
+  "js": "(function(){var t=document.getElementById('xtCuNewToggle');if(!t)return 'no toggle';t.click();return 'opened'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "fill customer 2",
+  "js": "(function(){var set=(function(id,v){var e=document.getElementById(id);if(!e)return 'missing:'+id;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'});set('xtCuName','نور حسن');set('xtCuPhone','01000000006');return 'filled'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 1
+ },
+ {
+  "kind": "js",
+  "name": "submit customer 2",
+  "js": "(function(){var f=document.getElementById('xtCuForm');var b=f&&f.querySelector('button[type=submit]');if(!b)return 'no submit button';b.click();return 'submitted'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "js",
+  "name": "open overview",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('نظرة عامة')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "ar-overview.png"
+ },
+ {
+  "kind": "js",
+  "name": "open tickets",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('التذاكر')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "ar-tickets.png"
+ },
+ {
+  "kind": "js",
+  "name": "open first ticket",
+  "js": "(function(){var r=document.querySelector('#xtTkList tr, #xtTkList li, [data-ticket-id]');if(!r)return 'no ticket row';r.click();return 'opened'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "shot",
+  "file": "ar-ticket-open.png"
+ },
+ {
+  "kind": "js",
+  "name": "open customers",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('العملاء')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "ar-customers.png"
+ },
+ {
+  "kind": "js",
+  "name": "open first customer",
+  "js": "(function(){var r=document.querySelector('#xtCuList tr, #xtCuList li, [data-customer-id]');if(!r)return 'no customer row';r.click();return 'opened'})()",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "shot",
+  "file": "ar-customer-file.png"
+ },
+ {
+  "kind": "js",
+  "name": "open finance",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('الحسابات')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "ar-accounts.png"
+ },
+ {
+  "kind": "js",
+  "name": "open settings",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('الإعدادات')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "js",
+  "name": "settings: data section",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('البيانات')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "ar-data-backup.png"
+ },
+ {
+  "kind": "shot",
+  "file": "ar-settings.png"
+ },
+ {
+  "kind": "js",
+  "name": "switch to English",
+  "js": "ShadoLocale.setLocale('en')",
+  "critical": true,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 3
+ },
+ {
+  "kind": "js",
+  "name": "open overview (en)",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('Overview')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "en-overview.png"
+ },
+ {
+  "kind": "js",
+  "name": "open tickets (en)",
+  "js": "(function(t){var els=[].slice.call(document.querySelectorAll('button,a,li,div[role=button],span'));for(var i=0;i<els.length;i++){var e=els[i];if(e.offsetParent===null)continue;var x=(e.textContent||'').trim();if(x===t&&e.children.length<=2){e.click();return 'clicked'}}return 'not found: '+t})('Tickets')",
+  "critical": false,
+  "await": true
+ },
+ {
+  "kind": "sleep",
+  "seconds": 2
+ },
+ {
+  "kind": "shot",
+  "file": "en-tickets.png"
+ }
+]
