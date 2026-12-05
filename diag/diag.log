@@ -1,0 +1,175 @@
+whoami: runneradmin  TEMP: C:\Users\RUNNER~1\AppData\Local\Temp  LOCALAPPDATA: C:\Users\runneradmin\AppData\Local
+exe dir: D:\a\_temp
+launched pid 5288
+launched process still running: True
+==== new processes after 60s ====
+pid 5288 | ShadoTech-1.9.55.exe | D:\a\_temp\ShadoTech-1.9.55.exe | "D:\a\_temp\ShadoTech-1.9.55.exe" 
+pid 4612 | app.exe | C:\Users\RUNNER~1\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\app.exe | "C:\Users\RUNNER~1\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\app.exe"
+pid 6976 | cmd.exe | C:\Windows\SYSTEM32\cmd.exe | cmd.exe /c ""C:/Users/RUNNER~1/AppData/Local/Temp/ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91/runtime/python.exe" -B "C:/Users/RUNNER~1/AppData/Local/Temp/ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91/extensions/extension.py""
+pid 680 | conhost.exe | C:\Windows\system32\conhost.exe | \??\C:\Windows\system32\conhost.exe 0x4
+pid 7560 | python.exe | C:\Users\RUNNER~1\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\runtime\python.exe | "C:/Users/RUNNER~1/AppData/Local/Temp/ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91/runtime/python.exe"  -B "C:/Users/RUNNER~1/AppData/Local/Temp/ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91/extensions/extension.py"
+pid 1436 | svchost.exe | C:\Windows\system32\svchost.exe | C:\Windows\system32\svchost.exe -k netsvcs -p -s seclogon
+pid 4828 | msedgewebview2.exe | C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe | "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=app.exe --user-data-dir="C:\SHADO-TECH\ShadoTech-INTERIM-LOCAL-1\WebView2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-plat
+pid 864 | msedgewebview2.exe | C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe | "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\SHADO-TECH\ShadoTech-INTERIM-LOCAL-1\WebView2\EBWebView /prefetch:4 /pfhostedapp:4ddfe60fae4c0863a650ff9e9107d540c167fb59 --monitor-self-annotation=ptype=crashpad-ha
+pid 8452 | msedgewebview2.exe | C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe | "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir="C:\SHADO-TECH\ShadoTech-INTERIM-LOCAL-1\WebView2\EBWebView" --webview-ex
+pid 7660 | msedgewebview2.exe | C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe | "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\SHADO-TECH\ShadoTech-INTERIM-LOCAL-1\WebView2\EBWebView" --webview-exe-name=app.exe --embedded-browser-webview=1 --embedded-bro
+pid 9012 | msedgewebview2.exe | C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe | "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --noerrdialogs --user-data-dir="C:\SHADO-TECH\ShadoTech-INTERIM-LOCAL-1\WebView2\EBWebView" --webview
+pid 9228 | msedgewebview2.exe | C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe | "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\SHADO-TECH\ShadoTech-INTERIM-LOCAL-1\WebView2\EBWebView" --webview-exe-name=app.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 -
+pid 9600 | svchost.exe | C:\Windows\System32\svchost.exe | C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p
+pid 9836 | svchost.exe | C:\Windows\System32\svchost.exe | C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS
+pid 9872 | svchost.exe | C:\Windows\System32\svchost.exe | C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s WdiSystemHost
+pid 9928 | svchost.exe | C:\Windows\system32\svchost.exe | C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s PcaSvc
+pid 9968 | msdtc.exe | C:\Windows\System32\msdtc.exe | C:\Windows\System32\msdtc.exe
+pid 10116 | svchost.exe | C:\Windows\system32\svchost.exe | C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s UALSVC
+pid 6372 | svchost.exe | C:\Windows\system32\svchost.exe | C:\Windows\system32\svchost.exe -k netsvcs -p -s UsoSvc
+pid 8560 | MoUsoCoreWorker.exe | C:\Windows\uus\AMD64\MoUsoCoreWorker.exe | "C:\Windows\uus\AMD64\MoUsoCoreWorker.exe" useprivatenamespaces
+pid 8796 | svchost.exe | C:\Windows\system32\svchost.exe | C:\Windows\system32\svchost.exe -k ClipboardSvcGroup -p -s cbdhsvc
+==== Shado processes ====
+pid 5288 ShadoTech-1.9.55 D:\a\_temp\ShadoTech-1.9.55.exe window=
+==== python.exe search ====
+root: C:\Users\RUNNER~1\AppData\Local\Temp
+  python.exe: C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\runtime\python.exe
+root: C:\Users\runneradmin\AppData\Local
+  python.exe: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\python.exe
+  python.exe: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\python.exe
+  python.exe: C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\runtime\python.exe
+root: C:\Users\runneradmin\AppData\Roaming
+root: C:\ProgramData
+  dir: C:\ProgramData\Package Cache\15160B731819F56D87A626F9A2777550340022D7\payload
+  dir: C:\ProgramData\Package Cache\22AA1D13A8FC0000A4B6A3CE091D0E616F3BA63A\payload
+  dir: C:\ProgramData\Package Cache\{3CDD3E9D-B7B2-4FF2-9E51-0CB74B6EFD19}v15.0.2007.0\payload
+  dir: C:\ProgramData\Package Cache\{454E4664-1784-4DF6-B45D-25CFCFD226B4}v13.3.7030.0\payload
+  dir: C:\ProgramData\Package Cache\{97A881AD-5134-4CD2-A6A8-371C83E5622B}v13.1.4561.14\payload
+  dir: C:\ProgramData\Package Cache\{9E43DE89-BFB0-49E5-A622-E9A01F1C63DB}v18.7.5.0\payload
+  dir: C:\ProgramData\Package Cache\{AB5D92ED-5692-4708-A601-499CE2592A0E}v17.0.1016.0\payload
+  dir: C:\ProgramData\Package Cache\{BC7E7CD1-8B30-4BF1-B7F8-D7E14CD0F404}v14.0.3012.0\payload
+  dir: C:\ProgramData\Package Cache\{C107FE3B-067F-46A3-A7A4-40B19BBF8A3F}v16.0.6009.0\payload
+  dir: C:\ProgramData\Package Cache\{C49E181B-C19F-4A1F-BE76-D463E7E3B2B5}v13.1.4561.14\payload
+root: C:\Users\runneradmin
+  python.exe: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\python.exe
+  python.exe: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\python.exe
+  python.exe: C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\runtime\python.exe
+root: D:\a\_temp
+root: D:\a
+==== recent files under LOCALAPPDATA, ProgramData, TEMP (last 5 minutes, top 40) ====
+  C:\Users\runneradmin\AppData\Local\D3DSCache\19f4e3cfcda13cab\F4EB2D6C-ED2B-4BDD-AD9D-F913287E6768.dxcache 40960
+  C:\Users\runneradmin\AppData\Local\D3DSCache\314a237d41a0010c\F4EB2D6C-ED2B-4BDD-AD9D-F913287E6768.dxcache 40960
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Last Version 13
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Local State 5374
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Variations 85
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\VariationsRuntimeSeedV2 19
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\VariationsSafeSeedV2 19
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\VariationsSeedV2 11
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\BrowserMetrics\BrowserMetrics-6B142376-1F40.pma 4194304
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Crashpad\metadata 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Crashpad\settings.dat 288
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Crashpad\throttle_store.dat 20
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Affiliation Database 53248
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Affiliation Database-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\declarative_performance_observer.db 32768
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\declarative_performance_observer.db-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Edge Profile.ico 72033
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Favicons 20480
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Favicons-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\History 258048
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\History-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\LOCK 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\LOG 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Preferences 3547
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Preferences.bak 3547
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\README 182
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Secure Preferences 110293
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Secure Preferences.bak 110293
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\ServerCertificate 20480
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\ServerCertificate-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Top Sites 20480
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Top Sites-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Vpn Tokens 28672
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Default\Vpn Tokens-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Nurturing\campaign_history 20480
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\Nurturing\campaign_history-journal 0
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\ShaderCache\data_0 8192
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\ShaderCache\data_1 270336
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\ShaderCache\data_2 8192
+  C:\Users\runneradmin\AppData\Local\Microsoft\Edge\User Data\ShaderCache\data_3 8192
+  C:\ProgramData\docker\panic.log 0
+  C:\ProgramData\docker\buildkit\cache.db 32768
+  C:\ProgramData\docker\buildkit\containerdmeta.db 32768
+  C:\ProgramData\docker\buildkit\history.db 32768
+  C:\ProgramData\docker\buildkit\metadata_v2.db 32768
+  C:\ProgramData\docker\buildkit\snapshots.db 32768
+  C:\ProgramData\docker\content\metadata.db 32768
+  C:\ProgramData\docker\network\files\local-kv.db 65536
+  C:\ProgramData\docker\volumes\metadata.db 32768
+  C:\ProgramData\GitHub\HostedComputeAgent\.hca.lock 0
+  C:\ProgramData\GitHub\HostedComputeAgent\.settings 1868
+  C:\ProgramData\GitHub\HostedComputeAgent\diagnostics.json 416
+  C:\ProgramData\GitHub\HostedComputeAgent\egress_proxy_condition.json 22
+  C:\ProgramData\GitHub\HostedComputeAgent\environment.dirty 0
+  C:\ProgramData\GitHub\HostedComputeAgent\Logs\hosted-compute-agent.log 0
+  C:\ProgramData\Microsoft\Crypto\Keys\1eb6112ee053d388e8b07a8a00ec3fd9_48e84c18-8701-4923-bdbb-bb316a55c8d1 1875
+  C:\ProgramData\Microsoft\Crypto\RSA\MachineKeys\98b8f19b65039ec1e0d74b7d3d6d8d67_48e84c18-8701-4923-bdbb-bb316a55c8d1 2251
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Apache.Arrow 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Apache.Arrow,22.1.0 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Azure.Core,1.60.0 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Azure.Storage.Blobs 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Azure.Storage.Blobs,12.30.0 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Azure.Storage.Common 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Azure.Storage.Common,12.29.0 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.AspNetCore.WebUtilities 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.AspNetCore.WebUtilities,8.0.25 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.Bcl.AsyncInterfaces,10.0.9 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.Bcl.Cryptography 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.Bcl.Cryptography,10.0.13 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Connections 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Connections,1.3.60 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Contracts 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Contracts,1.3.60 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Management 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Management,1.3.60 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Ssh 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Ssh,3.12.42 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Ssh.Tcp 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.DevTunnels.Ssh.Tcp,3.12.42 0
+  C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore\netcore,Microsoft.Extensions.Configuration.Abstractions,10.0.9 0
+  C:\Users\runneradmin\AppData\Local\Temp\provjobd.exe2743612922 44265472
+  C:\Users\runneradmin\AppData\Local\Temp\2\2b41c38f-39b8-4319-a779-cf9eae191240.tmp 0
+  C:\Users\runneradmin\AppData\Local\Temp\2\NotifyIconGeneratedAumid_8763828829876972270.png 399
+  C:\Users\runneradmin\AppData\Local\Temp\2\wmsetup.log 705
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\app.exe 2451968
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\neutralino.config.json 1420
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\audit_log.py 8077
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\audit_merge.py 4339
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\backup.py 37407
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\candidate_contract.py 33463
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\candidate_service.py 15484
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\card_png.py 2710
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\card_save.py 4803
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\card_service.py 7419
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\card_writer.py 2869
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\clip_guard.py 2689
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\day_close.py 15608
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\debt_reminder.py 6318
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\device_unlock.py 4431
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\domain.py 5990
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\drive_upload.py 6529
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\drive_view.py 5580
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\export_text.py 10949
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\extension.py 48720
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\google_connect.py 7969
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\google_mount.py 3538
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\handoff.py 3139
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\handover_consistency.py 3811
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\help_panel.py 1360
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\item_delete.py 7383
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\key_recovery.py 9300
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\ledger_snapshot.py 3586
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\legacy_additive.py 6575
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\legacy_import.py 8394
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\legacy.py 2331
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\meta_capabilities.py 3482
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\money_policy.py 17117
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\password_change.py 8878
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\payment_methods.py 1898
+  C:\Users\runneradmin\AppData\Local\Temp\ShadoTechInterimLocal1-8e1834ef9c30b8cc1a6b2aafcd961b91\extensions\pending_recovery.py 5088
+done
