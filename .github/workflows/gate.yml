@@ -1,0 +1,47 @@
+name: Shado gate (no RDP)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch and verify the installer
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/1500gb/shado-tech/releases/download/1.9.55/ShadoTech-1.9.55.exe'
+          $want = '9117b22fed7532a7028f8982f370b46dda3f8b3ce6b379f9087db72000ee4885'
+          $dest = Join-Path $env:RUNNER_TEMP 'ShadoTech-1.9.55.exe'
+          Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $dest
+          $len = (Get-Item $dest).Length
+          $h = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
+          Write-Host ("size " + $len + " sha256 " + $h)
+          if ($h -ne $want -or $len -ne 21379584) { Remove-Item $dest -Force; throw "SHA-256 or size mismatch, file deleted." }
+          Write-Host "pin matched"
+      - name: Run the gate and capture screens
+        shell: pwsh
+        run: |
+          $exe = Join-Path $env:RUNNER_TEMP 'ShadoTech-1.9.55.exe'
+          $out = Join-Path $env:RUNNER_TEMP 'shado-gate'
+          & (Join-Path $env:GITHUB_WORKSPACE 'gate\run.ps1') -ExePath $exe -Out $out
+          Write-Host '==== shots report ===='
+          $r = Join-Path $out 'shots\report.txt'
+          if (Test-Path $r) { Get-Content $r } else { Write-Host 'no report.txt' }
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $s = [System.Windows.Forms.Screen]::PrimaryScreen
+          $bmp = New-Object System.Drawing.Bitmap($s.Bounds.Width, $s.Bounds.Height)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($s.Bounds.Location, [System.Drawing.Point]::Empty, $s.Bounds.Size)
+          $g.Dispose()
+          $bmp.Save((Join-Path $out 'desktop-final.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+      - name: Upload log and screens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shado-gate-out
+          path: ${{ runner.temp }}/shado-gate
+          if-no-files-found: warn
+          retention-days: 3
